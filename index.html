@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>محاكاة حادثة انفجار — استجابة الطوارئ 3D</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div class="vignette"></div>
+
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>جارٍ تحميل المشهد ثلاثي الأبعاد…</p>
+  </div>
+
+  <div class="hud">
+    <header class="hud-top">
+      <div class="brand">
+        <span class="badge">3D</span>
+        <div>
+          <h1>سياق الاستجابة: حادث انفجار</h1>
+          <p>محاكاة تفاعلية ثلاثية الأبعاد · 7 مراحل</p>
+        </div>
+      </div>
+      <div class="status" id="status"><span class="live"></span><span id="statusText">قيد التشغيل</span></div>
+    </header>
+
+    <aside class="steps" id="steps">
+      <p class="title">مراحل السيناريو</p>
+    </aside>
+
+    <div class="card">
+      <div class="card-num" id="stageNum">1</div>
+      <div class="card-body">
+        <h2 id="stageTitle">وقوع الانفجار</h2>
+        <p id="stageDesc">انفجار في المبنى، دخان وحطام في الموقع.</p>
+        <p class="en" id="stageEn">Explosion at the building.</p>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button id="restart" class="icon" title="إعادة من البداية">&#8635;</button>
+      <button id="prev" class="icon" title="المرحلة السابقة">&#8250;</button>
+      <button id="play" class="play">تشغيل</button>
+      <button id="next" class="icon" title="المرحلة التالية">&#8249;</button>
+      <div class="timeline" id="timeline"></div>
+      <button id="speed" class="speed" title="سرعة العرض">×1</button>
+    </div>
+
+    <div class="hint">اسحب بالماوس للدوران · عجلة الماوس للتقريب · مسافة للتشغيل/الإيقاف</div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
